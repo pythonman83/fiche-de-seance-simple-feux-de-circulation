@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Fiche de séance interactive Arduino - Feux tricolores voitures/piétons pour adolescents (13-15 ans) - Responsable d'Espace de Médiation Numérique">
+  <meta name="keywords" content="Arduino, Feux tricolores, Médiation numérique, Adolescents, Programmation, Électronique, MODE 83, Fiche de séance">
+  <meta name="language" content="French">
+  <meta name="robots" content="index, follow">
+  <meta name="copyright" content="© 2025 Jean-Claude Lugo - MODE 83">
+  <meta name="author" content="Jean-Claude Lugo - MODE 83">
+  <meta name="theme-color" content="#0d6efd">
+
+  <link rel="shortcut icon" href="favicon4.png" type="image/x-icon">
+
+  <title>Fiche de séance Arduino : Feux tricolores voitures/piétons</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <style>
+    /* body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f8fafc;
+      color: #1e293b;
+      margin: 0;
+      padding: 0;
+    } */
+
+    header {
+      background: linear-gradient(135deg, #007bff, #00bcd4);
+      color: white;
+      text-align: center;
+      padding: 2rem 1rem;
+      border-bottom: 5px solid #0d6efd;
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+    }
+
+    section {
+      padding: 2rem;
+    }
+
+    h2 {
+      color: #0d6efd;
+      border-left: 5px solid #00bcd4;
+      padding-left: 10px;
+      margin-top: 2rem;
+    }
+
+    .table thead {
+      background-color: #0d6efd;
+      color: white;
+    }
+
+    pre {
+      background-color: #e9f2ff;
+      border-left: 5px solid #0d6efd;
+      padding: 1rem;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.9rem;
+      position: relative;
+    }
+
+    .code-container {
+      position: relative;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 10;
+    }
+
+    img {
+      max-width: 100%;
+      border-radius: 8px;
+      margin: 1rem 0;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    .evaluation label {
+      margin-right: 1rem;
+    }
+
+    .prochaines-seances i {
+      color: #0d6efd;
+      margin-right: 0.5rem;
+    }
+
+    footer {
+      background: #0d6efd;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.9rem;
+      margin-top: 2rem;
+    }
+
+    .checkbox-cell {
+      text-align: center;
+    }
+
+    .toast-container {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 9999;
+    }
+
+    @media (max-width: 768px) {
+      header h1 { font-size: 1.4rem; }
+      section { padding: 1rem; }
+    }
+
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #evaluation-section, #evaluation-section * {
+        visibility: visible;
+      }
+      #evaluation-section {
+        position: absolute;
+        left: 0;
+        top: 0;
+      }
+    }
+    /* ======================================================
+   🎨 Couleur de fond Premium 100% Accessibilité Lighthouse
+   Harmonisée avec #0d6efd et #00bcd4
+   ====================================================== */
+body {
+  background: linear-gradient(
+      180deg,
+      #f8fafc 0%,      /* Blanc bleu très clair – lecture parfaite */
+      #eef4ff 30%,    /* Bleu pastel doux */
+      #e7faff 100%    /* Cyan pastel compatible accessibilité */
+  );
+  color: #1e293b;     /* Conserve un contraste AAA avec ce fond */
+}
+
+/* Pour renforcer l’accessibilité et la cohérence */
+section, table, .card, pre {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 1.2rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+/* ============================================
+   📌 Centrage parfait + Zoom doux au survol
+   Compatible Bootstrap & responsive
+   ============================================ */
+
+/* Conteneur centré */
+.image-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin: 2rem 0;
+}
+
+/* Image avec effet zoom premium */
+.image-center img {
+  max-width: 600px;          /* Taille max (modifiable) */
+  width: 100%;               /* Responsive */
+  border-radius: 12px;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  cursor: zoom-in;
+}
+
+/* Effet au survol */
+.image-center img:hover {
+  transform: scale(1.9);     /* Zoom doux */
+  box-shadow: 0 0 25px rgba(0, 123, 255, 0.45); /* Halo bleu/cyan */
+}
+/* ============================================================
+   🌈 BARRE DE DÉFILEMENT PREMIUM ANIMÉE (Google Chrome ONLY)
+   Utilise toutes les couleurs de la page : bleu, cyan, blanc
+   Effet néon + glow + animation fluide
+   ============================================================ */
+
+/* Largeur du scrollbar */
+::-webkit-scrollbar {
+  width: 14px;
+}
+
+/* Track (fond derrière la barre) */
+::-webkit-scrollbar-track {
+  background: linear-gradient(
+    180deg,
+    #eef4ff,
+    #e7faff,
+    #00bcd4,
+    #0d6efd
+  );
+  background-size: 400% 400%;
+  border-radius: 10px;
+  animation: scrolltrackMove 10s ease infinite;
+}
+
+/* Curseur (la barre que l’on déplace) */
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #0d6efd, #00bcd4);
+  border-radius: 10px;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 10px rgba(13,110,253,0.7), 
+              0 0 20px rgba(0,188,212,0.6);
+  transition: background 0.4s ease, box-shadow 0.4s ease, transform 0.3s ease;
+}
+
+/* Effet au survol du curseur */
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #00bcd4, #0d6efd);
+  box-shadow: 0 0 15px rgba(0,188,212,0.9), 
+              0 0 30px rgba(13,110,253,0.8);
+  transform: scale(1.05);
+  cursor: pointer;
+}
+
+/* Animation du fond du track */
+@keyframes scrolltrackMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+/* ============================================================
+   🚀 Bouton Retour Haut de Page Premium – Effet Ascenseur
+   Style néon bleu / cyan adapté à ta page
+   ============================================================ */
+
+.btn-top-premium {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  width: 55px;
+  height: 55px;
+  border: none;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0d6efd, #00bcd4);
+  color: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 2rem;
+  cursor: pointer;
+  z-index: 9999;
+
+  /* Effets premium */
+  box-shadow: 0 0 12px rgba(13,110,253,0.6),
+              0 0 22px rgba(0,188,212,0.6);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+/* Apparition douce */
+.btn-top-premium.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Survol – halo néon renforcé */
+.btn-top-premium:hover {
+  transform: scale(1.12);
+  box-shadow: 0 0 18px rgba(13,110,253,0.8),
+              0 0 35px rgba(0,188,212,0.9);
+}
+
+
+  </style>
+</head>
+<body>
+
+<header>
+  <h1 class="fs-3"><i class="bi bi-lightbulb-fill me-2 fs-2"></i>Fiche de séance Arduino : Feux tricolores voitures/piétons</h1>
+  <p class="fs-1">Projet de médiation numérique - Adolescents 13 à 15 ans - Durée : 2h30</p>
+</header>
+
+<section>
+  <h2>🎯 Objectifs pédagogiques</h2>
+  <ul>
+    <li>Comprendre le fonctionnement d'un système de signalisation routière double (voitures/piétons).</li>
+    <li>Programmer une interaction via un bouton poussoir avec Arduino Uno R3.</li>
+    <li>Découvrir les boucles, conditions et temporisations dans un programme embarqué.</li>
+  </ul>
+
+  <h2>🧰 Matériel nécessaire</h2>
+  <ul>
+    <li>Arduino Uno R3 + câble USB type B</li>
+    <li>Breadboard, 6 LEDs (rouge/jaune/verte pour voitures et piétons)</li>
+    <li>6 résistances 220Ω, 1 bouton poussoir</li>
+    <li>Fils Dupont, ordinateur avec Arduino IDE</li>
+    <li>Schéma Tinkercad projeté ou imprimé</li>
+  </ul>
+
+  <div class="image-center">
+    <img src="circuit-feux-voitures-pieton.png" alt="Schéma du circuit feux tricolores voitures et piétons">
+  </div>
+
+
+  <h2>🧭 Déroulé de la séance (2h30)</h2>
+  <table class="table table-bordered align-middle">
+    <thead>
+      <tr><th>Étape</th><th>Durée</th><th>Activité</th><th>Rôle du médiateur</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1. Introduction</td><td>15 min</td><td>Présentation du thème et lien avec la vie quotidienne</td><td>Contextualiser, éveiller la curiosité</td></tr>
+      <tr><td>2. Observation du schéma</td><td>15 min</td><td>Lecture et explication du circuit</td><td>Guider et reformuler</td></tr>
+      <tr><td>3. Montage du circuit</td><td>40 min</td><td>Câblage des LEDs et du bouton</td><td>Accompagner et sécuriser</td></tr>
+      <tr><td>4. Découverte du code</td><td>30 min</td><td>Lecture et explication du code Arduino</td><td>Faire participer les jeunes</td></tr>
+      <tr><td>5. Téléversement</td><td>20 min</td><td>Test et débogage</td><td>Encourager la persévérance</td></tr>
+      <tr><td>6. Personnalisation</td><td>20 min</td><td>Modifier les délais, créer des variantes</td><td>Stimuler la créativité</td></tr>
+      <tr><td>7. Bilan</td><td>10 min</td><td>Échanges collectifs et conclusion</td><td>Évaluer et valoriser</td></tr>
+    </tbody>
+  </table>
+
+  <h2>💻 Code Arduino utilisé</h2>
+  <div class="code-container">
+    <button class="btn btn-primary btn-sm copy-btn" onclick="copierCode()">
+      <i class="bi bi-clipboard"></i> Copier le code
+    </button>
+    <pre><code id="arduino-code">// Feux voitures
+int led_verte = 2;
+int led_jaune = 3;
+int led_rouge = 4;
+// Feux piétons
+int led_pieton_verte = 5;
+int led_pieton_jaune = 6;
+int led_pieton_rouge = 7;
+// Bouton
+int bouton_pieton = 8;
+int delais = 2000;
+int statut = 0;
+int nb_clignotement = 6;
+
+void setup(){
+  pinMode(led_verte, OUTPUT);
+  pinMode(led_jaune, OUTPUT);
+  pinMode(led_rouge, OUTPUT);
+  pinMode(led_pieton_verte, OUTPUT);
+  pinMode(led_pieton_jaune, OUTPUT);
+  pinMode(led_pieton_rouge, OUTPUT);
+  pinMode(bouton_pieton, INPUT);
+}
+
+void loop(){
+  digitalWrite(led_verte, HIGH);
+  digitalWrite(led_pieton_rouge, HIGH);
+  statut = digitalRead(bouton_pieton);
+
+  if(statut == HIGH){
+    delay(delais);
+    digitalWrite(led_verte, LOW);
+    for(int i=0; i<=nb_clignotement; i++){
+      digitalWrite(led_jaune, HIGH);
+      delay(delais/2);
+      digitalWrite(led_jaune, LOW);
+      delay(delais/4);
+    }
+    digitalWrite(led_rouge, HIGH);
+    delay(delais/2);
+    digitalWrite(led_pieton_rouge, LOW);
+    delay(delais/4);
+    digitalWrite(led_pieton_jaune, HIGH);
+    delay(delais/2);
+    digitalWrite(led_pieton_jaune, LOW);
+    digitalWrite(led_pieton_verte, HIGH);
+    delay(delais/4);
+
+    for(int i=0; i<=nb_clignotement; i++){
+      digitalWrite(led_pieton_verte, LOW);
+      delay(delais/4);
+      digitalWrite(led_pieton_verte, HIGH);
+      delay(delais/2);
+    }
+
+    digitalWrite(led_pieton_verte, LOW);
+    digitalWrite(led_pieton_jaune, HIGH);
+    delay(delais/2);
+    digitalWrite(led_pieton_jaune, LOW);
+    digitalWrite(led_pieton_rouge, HIGH);
+    digitalWrite(led_rouge, LOW);
+  }
+}</code></pre>
+  </div>
+
+  <h2>🧾 Grille d'évaluation individuelle</h2>
+  <div class="mb-3">
+    <button class="btn btn-success" onclick="telechargerPDF()">
+      <i class="bi bi-file-earmark-pdf"></i> Télécharger la grille en PDF
+    </button>
+  </div>
+
+  <div id="evaluation-section">
+    <form class="evaluation">
+      <div class="row mb-3">
+        <div class="col-md-6">
+          <label><strong>Nom du participant :</strong></label>
+          <input type="text" id="nom-participant" class="form-control" placeholder="Entrez le nom">
+        </div>
+        <div class="col-md-6">
+          <label><strong>Prénom du participant :</strong></label>
+          <input type="text" id="prenom-participant" class="form-control" placeholder="Entrez le prénom">
+        </div>
+      </div>
+      <table class="table table-bordered">
+        <thead>
+          <tr><th>Critère</th><th>Indicateurs observables</th><th class="text-center">Non acquis</th><th class="text-center">En cours</th><th class="text-center">Acquis</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Compréhension du schéma</td><td>Identifie les composants et leur rôle</td><td class="checkbox-cell"><input type="checkbox"></td><td class="checkbox-cell"><input type="checkbox"></td><td class="checkbox-cell"><input type="checkbox"></td></tr>
+          <tr><td>Réalisation du montage</td><td>Connexions correctes et LEDs bien orientées</td><td class="checkbox-cell"><input type="checkbox"></td><td class="checkbox-cell"><input type="checkbox"></td><td class="checkbox-cell"><input type="checkbox"></td></tr>
+          <tr><td>Programmation</td><td>Téléverse le code sans erreur</td><td class="checkbox-cell"><input type="checkbox"></td><td class="checkbox-cell"><input type="checkbox"></td><td class="checkbox-cell"><input type="checkbox"></td></tr>
+          <tr><td>Logique du programme</td><td>Explique le rôle de if(), for(), delay()</td><td class="checkbox-cell"><input type="checkbox"></td><td class="checkbox-cell"><input type="checkbox"></td><td class="checkbox-cell"><input type="checkbox"></td></tr>
+          <tr><td>Autonomie</td><td>Travail de binôme équilibré et collaboratif</td><td class="checkbox-cell"><input type="checkbox"></td><td class="checkbox-cell"><input type="checkbox"></td><td class="checkbox-cell"><input type="checkbox"></td></tr>
+          <tr><td>Créativité</td><td>Propose variantes ou améliorations</td><td class="checkbox-cell"><input type="checkbox"></td><td class="checkbox-cell"><input type="checkbox"></td><td class="checkbox-cell"><input type="checkbox"></td></tr>
+          <tr><td>Respect sécurité</td><td>Manipule avec soin, respecte la polarité</td><td class="checkbox-cell"><input type="checkbox"></td><td class="checkbox-cell"><input type="checkbox"></td><td class="checkbox-cell"><input type="checkbox"></td></tr>
+        </tbody>
+      </table>
+    </form>
+  </div>
+
+  <h2>🚀 Prochaines séances – Évolutions possibles</h2>
+  <div class="prochaines-seances">
+    <ul>
+      <li><i class="bi bi-volume-up"></i><strong>Ajouter un buzzer piéton :</strong> créer un signal sonore lors du feu vert piéton.</li>
+      <li><i class="bi bi-display"></i><strong>Ajouter un écran LCD :</strong> afficher "Traversez" ou "Attendez".</li>
+      <li><i class="bi bi-broadcast-pin"></i><strong>Remplacer le bouton :</strong> utiliser un capteur ultrason pour détecter un piéton.</li>
+      <li><i class="bi bi-diagram-3"></i><strong>Simuler un carrefour complet :</strong> gérer deux feux synchronisés.</li>
+      <li><i class="bi bi-code-slash"></i><strong>Créer ses propres fonctions :</strong> vers une programmation modulaire Arduino.</li>
+    </ul>
+  </div>
+
+</section>
+
+<!-- Toast pour notification -->
+<div class="toast-container">
+  <div id="toast" class="toast align-items-center text-white bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true">
+    <div class="d-flex">
+      <div class="toast-body">
+        <i class="bi bi-check-circle me-2"></i><span id="toast-message">Code copié !</span>
+      </div>
+      <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>© 2025 – Fiche de séance réalisée par Jean-Claude Lugo - Formateur en langage de programmation Arduino (MODE 83 – Draguignan)</p>
+</footer>
+
+<!-- Bouton retour haut de page -->
+<button id="btnTop" class="btn-top-premium" aria-label="Bouton pour revenir en haut de la page" title="Retour haut de page">
+  <i class="bi bi-arrow-up-circle-fill"></i>
+</button>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Fonction pour copier le code Arduino
+  function copierCode() {
+    const codeElement = document.getElementById('arduino-code');
+    const code = codeElement.textContent;
+    
+    navigator.clipboard.writeText(code).then(() => {
+      afficherToast('Code Arduino copié dans le presse-papiers !');
+    }).catch(err => {
+      console.error('Erreur lors de la copie:', err);
+      afficherToast('Erreur lors de la copie', 'danger');
+    });
+  }
+
+  // Fonction pour afficher un toast de notification
+  function afficherToast(message, type = 'success') {
+    const toastElement = document.getElementById('toast');
+    const toastMessage = document.getElementById('toast-message');
+    const toastBody = toastElement.querySelector('.toast-body');
+    
+    toastMessage.textContent = message;
+    
+    // Changer la couleur selon le type
+    toastElement.className = `toast align-items-center text-white bg-${type} border-0`;
+    
+    const toast = new bootstrap.Toast(toastElement, { delay: 3000 });
+    toast.show();
+  }
+
+  // Fonction pour télécharger la grille d'évaluation en PDF
+  async function telechargerPDF() {
+    const nom = document.getElementById('nom-participant').value || 'Participant';
+    const prenom = document.getElementById('prenom-participant').value || '';
+    const nomComplet = prenom ? `${prenom} ${nom}` : nom;
+
+    // Vérifier que jsPDF est chargé
+    if (typeof window.jspdf === 'undefined') {
+      afficherToast('Erreur: bibliothèque PDF non chargée', 'danger');
+      return;
+    }
+
+    const { jsPDF } = window.jspdf;
+
+    afficherToast('Génération du PDF en cours...', 'info');
+
+    try {
+      // Capturer la section d'évaluation
+      const element = document.getElementById('evaluation-section');
+      
+      const canvas = await html2canvas(element, {
+        scale: 2,
+        logging: false,
+        useCORS: true,
+        backgroundColor: '#ffffff'
+      });
+
+      const imgData = canvas.toDataURL('image/png');
+      const pdf = new jsPDF('p', 'mm', 'a4');
+      
+      const imgWidth = 210; // A4 width in mm
+      const pageHeight = 297; // A4 height in mm
+      const imgHeight = (canvas.height * imgWidth) / canvas.width;
+      
+      let heightLeft = imgHeight;
+      let position = 0;
+
+      // Ajouter le titre
+      pdf.setFontSize(16);
+      pdf.text('Grille d\'évaluation individuelle - Feux tricolores Arduino', 105, 15, { align: 'center' });
+      pdf.setFontSize(12);
+      pdf.text(`Participant: ${nomComplet}`, 105, 25, { align: 'center' });
+
+      // Ajouter l'image
+      pdf.addImage(imgData, 'PNG', 0, 35, imgWidth, imgHeight);
+      heightLeft -= pageHeight;
+
+      while (heightLeft >= 0) {
+        position = heightLeft - imgHeight;
+        pdf.addPage();
+        pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+        heightLeft -= pageHeight;
+      }
+
+      // Télécharger le PDF
+      const fileName = `Evaluation_${nomComplet.replace(/\s+/g, '_')}_${new Date().toISOString().split('T')[0]}.pdf`;
+      pdf.save(fileName);
+      
+      afficherToast('PDF téléchargé avec succès !', 'success');
+    } catch (error) {
+      console.error('Erreur lors de la génération du PDF:', error);
+      afficherToast('Erreur lors de la génération du PDF', 'danger');
+    }
+  }
+</script>
+
+<script>
+  // Affichage du bouton après 200px de scroll
+  window.addEventListener("scroll", () => {
+    const btn = document.getElementById("btnTop");
+    if (window.scrollY > 200) {
+      btn.classList.add("show");
+    } else {
+      btn.classList.remove("show");
+    }
+  });
+
+  // Effet ascenseur très doux jusqu'en haut
+  document.getElementById("btnTop").addEventListener("click", () => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+  });
+</script>
+
+
+</body>
+</html>
